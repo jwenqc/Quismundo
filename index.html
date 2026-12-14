@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Tree</title>
+<meta name="theme-color" content="#1f6f78"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Family Tree">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#eceff2;--card:#fff;--ink:#1d2a33;--mut:#6b7a86;--line:#8fa0ad;--acc:#1f6f78;--on:#fff;--m:#cfe3f1;--f:#f5d6df;--o:#e3e0d4;--sh:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a1f;--card:#1f2830;--ink:#e8eef2;--mut:#93a3af;--line:#5d6f7c;--acc:#52b3bd;--on:#0c1a1d;--m:#27455a;--f:#5a2e3c;--o:#3b3a33;--sh:#1f2830}}
+:root[data-theme="dark"]{--bg:#141a1f;--card:#1f2830;--ink:#e8eef2;--mut:#93a3af;--line:#5d6f7c;--acc:#52b3bd;--on:#0c1a1d;--m:#27455a;--f:#5a2e3c;--o:#3b3a33;--sh:#1f2830}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--bg);z-index:5}
+h1{font:600 20px Georgia,"Times New Roman",serif;margin:0;flex:1}
+.ib{min-width:40px;height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:600 16px inherit;padding:0 10px}
+#vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(var(--line) 0.6px,transparent 0.7px) 0 0/22px 22px}
+#cv{position:absolute;left:0;top:0;transform-origin:0 0}
+#cv svg{position:absolute;left:0;top:0;pointer-events:none}
+.card{position:absolute;width:160px;height:76px;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:7px;background:var(--o);border:2px solid transparent;overflow:hidden;user-select:none}
+.card.m{background:var(--m)}.card.f{background:var(--f)}
+.card.sel{border-color:var(--acc)}
+.card b{display:block;font:600 13px/1.2 Georgia,"Times New Roman",serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.card i{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg{position:absolute;width:26px;height:26px;border-radius:13px;border:2px solid var(--line);background:var(--sh);color:var(--ink);font:600 12px/22px system-ui;text-align:center;padding:0}
+#hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:var(--mut);pointer-events:none;max-width:calc(100% - 70px)}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .2s;z-index:10;max-height:80%;overflow:auto}
+#sheet.on{transform:none}
+#sheet h2{margin:0 0 10px;font:600 18px Georgia,serif;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px inherit}
+textarea{resize:none;height:54px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button{flex:1 1 40%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px inherit}
+.btns .pri{background:var(--acc);color:var(--on);border-color:var(--acc);flex-basis:100%}
+.btns .dng{color:#c0392b}
+.btns button:disabled{opacity:.4}
+#sb{padding:0 12px 8px;position:relative;z-index:6}
+#sr{max-height:40vh;overflow:auto;margin-top:6px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+#sr:empty{display:none}
+#sr button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:11px 12px;border:0;border-bottom:1px solid var(--bg);background:none;color:var(--ink);font-size:15px}
+#sr small{color:var(--mut)}.nr{margin:0;padding:11px 12px;color:var(--mut)}
+#zc{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
+#zc .ib{min-width:42px;height:42px;padding:0}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;overflow:hidden;font:600 15px Georgia,serif;color:var(--mut)}
+.av img{width:100%;height:100%;object-fit:cover}.av.big{width:56px;height:56px;font-size:22px}
+.tx{min-width:0;flex:1}
+.card.hit{outline:3px solid var(--acc);outline-offset:2px}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:2px}
+.pb{display:inline-block;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600;font-size:14px;margin-right:6px}
+#lg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20}
+#lg[hidden]{display:none}
+#lg>div{background:var(--card);padding:16px;border-radius:14px;width:min(320px,90%)}
+#lg h2{margin:0 0 6px;font:600 18px Georgia,serif}#lg p{margin:0 0 10px;color:var(--mut)}#le{color:#c0392b;min-height:1.2em}
+.lk{position:absolute;left:30px;bottom:4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--acc);color:var(--on);font:700 10px/20px system-ui,sans-serif;text-align:center;text-decoration:none}
+.lk::before{content:'';position:absolute;inset:-4px}
+#fo{display:inline-block;margin-top:6px;color:var(--acc);font-weight:600}#fo[hidden]{display:none}
+.card.gh{background:transparent;border:2px dashed var(--line)}
+button.lk{border:0}
+.up{position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:10px;border:0;background:var(--acc);color:var(--on);font-size:12px;padding:0}
+.up::before{content:'';position:absolute;inset:-4px}
+.sl{position:absolute;font:600 12px system-ui,sans-serif;color:var(--mut);white-space:nowrap}
+#lm{position:fixed;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:4px}
+#lm[hidden]{display:none}#lm a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;font-weight:600}
+#fo a{display:inline-block;margin:6px 14px 0 0;color:var(--acc);font-weight:600}
+#dm{margin:0 0 4px}.hn{font-size:12px;color:var(--mut);margin:8px 0 0}#dc[hidden]{display:none}
+#ut{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:12;padding:12px 18px;border-radius:24px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#ut[hidden]{display:none}
+#vb{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--line)}#vb[hidden]{display:none}
+#vb button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;font-weight:600}
+#vt{flex:1;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hp{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:30}#hp[hidden]{display:none}
+#hp>div{background:var(--card);border-radius:14px;width:min(520px,94%);max-height:88%;overflow:auto;padding:14px 16px}
+.hh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.hh h2{margin:0;font:600 18px Georgia,serif}
+#hp details{border-top:1px solid var(--line);padding:8px 0}#hp summary{font-weight:600;cursor:pointer;padding:4px 0}
+#hp ul{margin:6px 0 2px 18px;padding:0}#hp li{margin:5px 0;line-height:1.4}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;border:1px solid var(--line)}
+:root{--mp:#e1edf6;--fp:#f9e4ea;--op:#eeece3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--mp:#2a3d4b;--fp:#472f39;--op:#34342e}}
+:root[data-theme="dark"]{--mp:#2a3d4b;--fp:#472f39;--op:#34342e}
+.card.sp.m{background:var(--mp)}.card.sp.f{background:var(--fp)}.card.sp.o{background:var(--op)}
+</style></head>
+<body>
+<header><h1>Family tree</h1><button class="ib" id="sbtn">Find</button><button class="ib" id="ed" hidden>Unlock</button><button class="ib" id="hb" aria-label="Help">?</button></header>
+<div id="sb" hidden><input id="q" placeholder="Search by name or notes" autocomplete="off"><div id="sr"></div></div>
+<div id="vb" hidden><button id="vbk">← Back</button><span id="vt"></span><button id="vup">↑ Parents</button></div>
+<div id="vp"><div id="cv"></div><div id="zc"><button class="ib" id="zi" aria-label="Zoom in">+</button><button class="ib" id="zo" aria-label="Zoom out">−</button><button class="ib" id="fit">Fit</button><button class="ib" id="rs" aria-label="Refresh from sheet">↻</button></div><div id="hint">Drag to move · pinch to zoom · tap a card to edit</div></div>
+<div id="sheet">
+<h2><span id="st">Edit person</span><button class="ib" id="x" aria-label="Close">✕</button></h2>
+<div class="ph"><div id="pv" class="av big"></div><div id="pbt"><label class="pb" for="fi">Choose photo</label><button type="button" class="pb" id="prm">Remove</button></div><input id="fi" type="file" accept="image/*" hidden></div>
+<div id="pur"><div class="row"><input id="pl" type="url" inputmode="url" autocomplete="off" placeholder="Or paste an image link"><button type="button" class="pb" id="pg" style="flex:none;margin:0">Use link</button></div><div id="pm" class="hn"></div></div>
+<label for="fn">Full name</label><input id="fn" autocomplete="off">
+<div class="row"><div><label for="fb">Born (year)</label><input id="fb" placeholder="e.g. 1962"></div><div><label for="fd">Died</label><input id="fd" placeholder="optional"></div></div>
+<label for="bm">Birthday (day and month)</label><div class="row"><select id="bm"><option value="">Month</option><option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option><option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select><input id="bdd" type="number" min="1" max="31" inputmode="numeric" placeholder="Day"></div>
+<label for="fg">Gender</label><select id="fg"><option value="m">Male</option><option value="f">Female</option><option value="o">Other</option></select>
+<div id="fpw" hidden><label for="fp">Child of</label><select id="fp"></select></div><label for="fl">Social media links (one per line)</label><textarea id="fl" placeholder="facebook.com/name&#10;x.com/name"></textarea><div id="fo"></div>
+<label for="ft">Notes</label><textarea id="ft" placeholder="Place, occupation, story…"></textarea>
+<div class="btns" id="bt"><button class="pri" id="sv">Save changes</button><button id="asp">Add spouse</button><button id="ach">Add child</button><button id="apr">Add parent</button><button id="fh" style="flex-basis:100%" hidden>Show only from here down</button><button id="mvl">← Older</button><button id="mvr">Younger →</button><button id="srt" style="flex-basis:100%">Sort children by birth year</button><button class="dng" id="del">Delete person</button></div>
+<div id="dc" hidden><p id="dm"></p><div class="btns"><button id="d1" style="flex-basis:100%">Keep descendants, delete only this person</button><button class="dng" id="d2" style="flex-basis:100%">Delete all</button><button id="d3" style="flex-basis:100%">Cancel</button></div><p class="hn">“Keep descendants” turns this card into an “Unknown” placeholder, so the family below stays connected.</p></div>
+</div>
+<div id="hp" hidden><div>
+<div class="hh"><h2>How to use the family tree</h2><button class="ib" id="hx" aria-label="Close help">✕</button></div>
+<details open><summary>Getting around</summary><ul>
+<li>Drag with one finger to move around the tree.</li>
+<li>Pinch with two fingers to zoom, or use the <b>+</b> and <b>−</b> buttons at the bottom right.</li>
+<li><b>Fit</b> brings the whole tree back onto the screen. <b>↻</b> loads the latest changes from the shared sheet.</li>
+<li><b>Find</b> (top): type a name, then tap a result to jump to that person.</li>
+<li>Colours: <span class="sw" style="background:var(--m)"></span> male, <span class="sw" style="background:var(--f)"></span> female, <span class="sw" style="background:var(--o)"></span> other. A <b>paler</b> card is a spouse who married into the family, so the full-colour cards are the family’s children and descendants. The top couple keeps full colour.</li>
+<li>The small round button under a family hides or shows its children. When hidden it shows how many there are.</li>
+</ul></details>
+<details><summary>Look at a person</summary><ul>
+<li>Tap a card to open their details. Tap <b>✕</b> to close.</li>
+<li>A small badge on a card opens a social link: <b>f</b> Facebook, <b>ig</b> Instagram, <b>X</b>, <b>tt</b> TikTok, <b>in</b> LinkedIn, <b>yt</b> YouTube, <b>↗</b> another website. <b>↗2</b> means several links, so tap it and choose one.</li>
+</ul></details>
+<details><summary>Focus on one branch</summary><ul>
+<li>Open a person who has parents and tap <b>Show only from here down</b>. Everyone above them is hidden.</li>
+<li>In the bar at the top, <b>↑ Parents</b> shows one more generation above, and <b>← Back</b> returns to the full tree.</li>
+</ul></details>
+<details><summary>Edit a person</summary><ul>
+<li>Tap a card, change what you need, then tap <b>Save changes</b>.</li>
+<li><b>Born (year)</b> and <b>Birthday (day and month)</b> are separate. Leave anything unknown empty.</li>
+<li><b>Social media links:</b> put one link per line.</li>
+<li><b>Photo:</b> tap <b>Choose photo</b>, or paste an image link and tap <b>Use link</b>. For a Facebook picture, press and hold it and copy the <i>image</i> link. Then tap <b>Save changes</b>.</li>
+<li>If the bottom says <b>view only</b>, tap <b>Unlock</b> at the top and enter the edit code you were given.</li>
+</ul></details>
+<details><summary>Add people</summary><ul>
+<li><b>Add spouse:</b> open a person and tap it. Tap <b>Add another spouse</b> for more than one marriage.</li>
+<li><b>Add child:</b> open a parent and tap it. With several spouses, add the child from the right spouse’s card, or pick the other parent under <b>Child of</b> in the child’s form.</li>
+<li><b>Add parent:</b> only the very top person has it. It adds a new generation above the whole tree.</li>
+<li>A new person opens straight in the form. Type the name and tap <b>Save changes</b>.</li>
+</ul></details>
+<details><summary>Put children in order</summary><ul>
+<li>Open a child and tap <b>← Older</b> or <b>Younger →</b> to move them one place. The eldest is on the left.</li>
+<li>Open a parent and tap <b>Sort children by birth year</b>. Children with no year stay where you put them.</li>
+</ul></details>
+<details><summary>Delete</summary><ul>
+<li>Open the person and tap <b>Delete person</b>. Tap again to confirm.</li>
+<li>If they have descendants, you choose: <b>keep descendants</b> (the card becomes an “Unknown” placeholder) or <b>delete everyone</b> below.</li>
+<li>Made a mistake? Tap <b>Undo delete</b> at the bottom of the screen. It stays for 15 seconds.</li>
+</ul></details>
+<details><summary>Saving and sharing</summary><ul>
+<li>Changes save by themselves to the shared Google Sheet. The note at the bottom says <b>Saving…</b> and then <b>Saved</b>.</li>
+<li>Other people’s changes appear within about 30 seconds, or tap <b>↻</b> to load them now.</li>
+<li>To keep the tree on your phone like an app, open your browser’s menu and choose <b>Add to Home Screen</b>.</li>
+</ul></details>
+<details><summary>For the family admin (in the Google Sheet)</summary><ul>
+<li><b>Family Tree → Quick Add:</b> type many people into a table, then choose <b>Import Quick Add rows</b>.</li>
+<li><b>Family Tree → Build Tree tab:</b> draws the whole family as a chart you can print. Run it again after changes.</li>
+<li><b>Editors tab:</b> add one row per approved person with a name and a code, and delete the row to remove them. With no rows, anyone with the link can edit.</li>
+</ul></details>
+</div></div>
+<button id="ut" hidden>Undo delete</button>
+<div id="lm" hidden></div>
+<div id="lg" hidden><div><h2>Unlock editing</h2><p>Enter the edit code you were given.</p><input id="cd" type="password" autocomplete="off"><p id="le"></p><div class="btns"><button class="pri" id="lgo">Unlock</button><button id="lgx">Cancel</button></div></div></div>
+<script>
+const CW=160,CH=76,G=10,HG=14,VG=54,PAD=40,ROOTGAP=80;
+const $=id=>document.getElementById(id);
+const API='PASTE_YOUR_WEB_APP_URL_HERE'; // <- paste your Apps Script web app URL here (it ends in /exec)
+const GAS=!/^PASTE/.test(API);
+const call=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
+const gs={run:{withSuccessHandler:ok=>({withFailureHandler:bad=>{const r=b=>call(b).then(ok,bad);return{applyChanges:(ch,c)=>r({action:'apply',changes:ch,code:c}),getData:c=>r({action:'data',code:c})}}})}};
+let S={k:0,root:null,p:{},u:{}},base={people:[],units:[]},col={},busy=false,dirty=false,tmr=null,seq=0,locked=false,me='',canEdit=true,code='',ph='',flash=null,LO={};
+try{col=JSON.parse(localStorage.getItem('ftcol'))||{}}catch(e){}
+try{code=localStorage.getItem('ftcode')||''}catch(e){}
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const stat=t=>{$('hint').textContent=t+(locked?' · '+(me?'editing as '+me:'view only'):'')+' · drag to pan, pinch to zoom'};
+function sample(){return{k:10,root:'u1',
+p:{p1:{n:'Joseph Hale',b:'1938',g:'m'},p2:{n:'Rose Hale',b:'1941',g:'f'},p3:{n:'Anna Reyes',b:'1964',g:'f'},p4:{n:'Marco Reyes',b:'1962',g:'m'},p5:{n:'Tom Hale',b:'1967',g:'m'},p6:{n:'Mia Reyes',b:'1990',g:'f'}},
+u:{u1:{m:['p1','p2'],c:['u2','u3'],x:false},u2:{m:['p3','p4'],c:['u4'],x:false},u3:{m:['p5'],c:[],x:false},u4:{m:['p6'],c:[],x:false}}}}
+function setX(id,v){S.u[id].x=v;col[id]=v;try{localStorage.setItem('ftcol',JSON.stringify(col))}catch(e){}}
+function flat(){const people=[],units=[];
+ for(const id in S.u){const u=S.u[id],par=Object.keys(S.u).find(k=>S.u[k].c.includes(id))||'';
+  units.push({id,parent:par,order:par?S.u[par].c.indexOf(id):0,from:u.f||'',ref:u.ref||'',side:u.side||''});
+  u.m.forEach((pid,i)=>{const p=S.p[pid];people.push({id:pid,unit:id,slot:i,name:p.n||'',born:p.b||'',died:p.d||'',gender:p.g||'o',notes:p.t||'',photo:p.ph||'',link:p.l||'',bday:p.bd||''})})}
+ return{people,units}}
+function load(d){const u={},p={},us=d.units.slice().sort((a,b)=>a.order-b.order);
+ us.forEach(r=>u[r.id]={m:[],c:[],x:!!col[r.id],f:r.from||'',ref:r.ref||'',side:r.side||''});
+ d.people.slice().sort((a,b)=>a.slot-b.slot).forEach(r=>{if(u[r.unit]){u[r.unit].m.push(r.id);p[r.id]={n:r.name,b:r.born,d:r.died,g:r.gender||'o',t:r.notes,ph:/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]*$/.test(r.photo||'')?r.photo:'',l:lk(r.link).join(' '),bd:/^\d\d-\d\d$/.test(r.bday||'')?r.bday:''}}});
+ for(const id in u)if(!u[id].m.length&&!(u[id].ref&&p[u[id].ref]))delete u[id];
+ let root=null;
+ us.forEach(r=>{if(!u[r.id])return;if(r.parent&&u[r.parent])u[r.parent].c.push(r.id);else if(!root&&!r.side)root=r.id});
+ S={k:0,root,p,u};base=flat();
+ if(root)return null;
+ const id=nid('p'),n=nid('u');S.p[id]={n:'',g:'o'};S.u[n]={m:[id],c:[],x:false};S.root=n;if(canEdit)save();return canEdit?id:null}
+function diff(){const a=flat(),m=r=>Object.fromEntries(r.map(x=>[x.id,JSON.stringify(x)])),bp=m(base.people),bu=m(base.units),ap=m(a.people),au=m(a.units);
+ return{people:a.people.filter(r=>bp[r.id]!==ap[r.id]),units:a.units.filter(r=>bu[r.id]!==au[r.id]),delPeople:Object.keys(bp).filter(i=>!(i in ap)),delUnits:Object.keys(bu).filter(i=>!(i in au))}}
+function save(){if(!GAS){try{localStorage.setItem('ft1',JSON.stringify(S))}catch(e){}return}
+ seq++;dirty=true;stat('Saving…');clearTimeout(tmr);tmr=setTimeout(push,500)}
+function push(){if(busy){tmr=setTimeout(push,400);return}
+ const ch=diff(),s=seq;
+ if(!ch.people.length&&!ch.units.length&&!ch.delPeople.length&&!ch.delUnits.length){dirty=false;stat('Saved to Google Sheet');return}
+ const snap=flat();busy=true;
+ gs.run.withSuccessHandler(d=>{busy=false;base=snap;if(s===seq){dirty=false;const k=sel;load(d);if(k&&!S.p[k]){$('sheet').classList.remove('on');sel=null}render();stat('Saved to Google Sheet')}})
+ .withFailureHandler(e=>{busy=false;if(/Not allowed/.test((e&&e.message)||e)){me='';ui();stat('Your edit code was not accepted');pull();return}stat('Offline, retrying');tmr=setTimeout(push,4000)}).applyChanges(ch,code)}
+function ui(){canEdit=!locked||!!me;$('ed').hidden=!locked;$('ed').textContent=me?'Sign out':'Unlock'}
+function pull(first){gs.run.withSuccessHandler(d=>{locked=!!d.locked;me=d.me||'';ui();const nb=load(d);render();if(first)fit();stat('Synced with Google Sheet');
+  if(!$('lg').hidden){if(me)$('lg').hidden=true;else $('le').textContent='That code was not recognised.'}
+  if(nb)openP(nb,true)}).withFailureHandler(e=>stat('Could not load: '+((e&&e.message)||e))).getData(code)}
+let sel=null,tx=0,ty=0,sc=1,W=0,H=0,MW=0,MH=0,SB={},LC={},view=null,stack=[],armed=false;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PL=[[/facebook\.com|fb\.com|fb\.me/,'f','Facebook'],[/instagram\.com/,'ig','Instagram'],[/(^|\.)x\.com$|twitter\.com/,'X','X'],[/tiktok\.com/,'tt','TikTok'],[/linkedin\.com/,'in','LinkedIn'],[/youtube\.com|youtu\.be/,'yt','YouTube']];
+function plat(u){let h='';try{h=new URL(u).hostname}catch(e){}const m=PL.find(x=>x[0].test(h));return m?[m[1],m[2]]:['↗','link']}
+function safeUrl(s){s=(s||'').trim();if(!s)return'';if(!/^[a-z][a-z0-9+.-]*:/i.test(s))s='https://'+s;try{const u=new URL(s);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:''}catch(e){return''}}
+const lk=s=>String(s||'').split(/[\s,]+/).map(safeUrl).filter(Boolean).slice(0,6);
+const lbl=u=>plat(u)[1]==='link'?new URL(u).hostname:plat(u)[1];
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function bd(s){const m=/^(\d\d)-(\d\d)$/.exec(s||'');return m?'🎂 '+(+m[2])+' '+MON[+m[1]-1]:''}
+const own=u=>u.ref?CW:u.m.length*CW+(u.m.length-1)*G;
+const disp=u=>{if(u.ref)return[u.ref];if(u.m.length<3)return u.m;const d=[u.m[0]];u.m.slice(1).forEach((p,i)=>i%2?d.unshift(p):d.push(p));return d};
+const anc=(u,c)=>{const f=S.u[c].f;return u.m.includes(f)?f:u.m[1]};
+const sib=u=>{if(u.m.length<3)return u.c;const d=disp(u);return u.c.map((c,i)=>[c,d.indexOf(anc(u,c)),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(a=>a[0])};
+const kids=u=>u.x?[]:sib(u);
+function wd(u){const o=own(u),k=kids(u);if(!k.length)return o;let s=-HG;k.forEach(c=>s+=wd(S.u[c])+HG);return Math.max(o,s)}
+function place(id,x0,y,o){const u=S.u[id],w=wd(u),l=x0+(w-own(u))/2,cx=x0+w/2;o[id]={l,y,cx,ax:cx};let b=y+CH;
+const k=kids(u);if(k.length){let cw=-HG;k.forEach(c=>cw+=wd(S.u[c])+HG);let x=x0+(w-cw)/2;k.forEach(c=>{b=Math.max(b,place(c,x,y+CH+VG,o));x+=wd(S.u[c])+HG})}return b}
+function render(){
+if(view&&!S.u[view]){view=null;stack=[]}vbar();
+const o={},rs=view?[view]:[S.root,...Object.keys(S.u).filter(k=>k!==S.root&&!parentOf(k)&&!S.u[k].side)];let x0=PAD;
+rs.forEach((id,i)=>{const w=wd(S.u[id]),b=place(id,x0,PAD,o);if(!i){MW=w+PAD*2;MH=b+PAD}x0+=w+ROOTGAP});
+LO=o;W=x0-ROOTGAP+PAD;H=Math.max(...Object.values(o).map(r=>r.y))+CH+PAD+20;
+let svg='',h='';
+for(const id in o){const u=S.u[id],r=o[id];
+ if(u.m.length>1)svg+=`<line x1="${r.l+CW/2}" x2="${r.l+own(u)-CW/2}" y1="${r.y+CH/2}" y2="${r.y+CH/2}" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/>`;
+ const d=disp(u),ks=r.stub?[]:kids(u),ax=c=>u.m.length<3?r.cx:r.l+d.indexOf(anc(u,c))*(CW+G)+CW/2,xs=[...new Set(ks.map(ax))].sort((a,b)=>a-b);
+ ks.forEach(c=>{const q=o[c],py=r.y+CH,a=ax(c),my=py+VG/2+(xs.indexOf(a)-(xs.length-1)/2)*7;svg+=`<path d="M${a} ${py}V${my}H${q.ax}V${q.y}" fill="none" stroke="var(--line)" stroke-width="2"/>`});
+ d.forEach((pid,i)=>{const p=S.p[pid],x=r.l+i*(CW+G),gh=!!u.ref,L=lk(p.l),gu='',
+   sub=gh?'↪ '+((S.p[(S.u[unitOf(pid)]||{m:[]}).m[0]]||{}).n||''):[[p.b,p.d].filter(Boolean).join(' – '),bd(p.bd)].filter(Boolean).join(' · ');
+  h+=`<div class="card ${p.g||'o'}${gh?' gh':''}${!gh&&pid!==u.m[0]&&id!==S.root?' sp':''}${pid===sel?' sel':''}${pid===flash?' hit':''}" ${gh?`data-gh="${id}"`:`data-p="${pid}"`} style="left:${x}px;top:${r.y}px"><div class="av">${p.ph?`<img src="${p.ph}" alt="">`:esc((p.n||'?').trim().charAt(0).toUpperCase()||'?')}</div><div class="tx"><b>${esc(p.n)||'Unnamed'}</b><i>${esc(sub)||'&nbsp;'}</i></div>${!gh&&L.length?(L.length>1?`<button class="lk" data-lm="${pid}">↗${L.length}</button>`:`<a class="lk" href="${esc(L[0])}" target="_blank" rel="noopener noreferrer" aria-label="Open ${lbl(L[0])}">${plat(L[0])[0]}</a>`):''}${gu?`<button class="up" data-up="${gu}" aria-label="Show parents">⤴</button>`:''}</div>`});
+ if(u.c.length&&!r.stub)h+=`<button class="tg" data-u="${id}" style="left:${r.cx-13}px;top:${r.y+CH-4}px" aria-label="${u.x?'Expand':'Collapse'} branch">${u.x?u.c.length:'−'}</button>`;
+}
+const cv=$('cv');cv.style.width=W+'px';cv.style.height=H+'px';
+cv.innerHTML=`<svg width="${W}" height="${H}">${svg}</svg>`+h;apply();}
+function apply(){$('cv').style.transform=`translate(${tx}px,${ty}px) scale(${sc})`}
+function fit(){const v=$('vp'),s=Math.min(1,v.clientWidth/MW,v.clientHeight/MH);sc=Math.max(.3,s);tx=(v.clientWidth-MW*sc)/2;ty=Math.max(0,(v.clientHeight-MH*sc)/2);apply()}
+function zoom(f,cx,cy){const n=Math.min(2,Math.max(.3,sc*f));tx=cx-(cx-tx)*n/sc;ty=cy-(cy-ty)*n/sc;sc=n;apply()}
+const vp=$('vp'),ptr=new Map();let moved=false,down=null,pd=0;
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('#zc'))return;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1){moved=false;down=e.target}else{moved=true;pd=dist()}});
+vp.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const[px,py]=ptr.get(e.pointerId);
+ if(ptr.size===2){ptr.set(e.pointerId,[e.clientX,e.clientY]);const d=dist(),r=vp.getBoundingClientRect(),m=mid();zoom(d/pd,m[0]-r.left,m[1]-r.top);pd=d;return}
+ const dx=e.clientX-px,dy=e.clientY-py;if(!moved&&Math.hypot(dx,dy)<6)return;moved=true;tx+=dx;ty+=dy;ptr.set(e.pointerId,[e.clientX,e.clientY]);apply()});
+const dist=()=>{const a=[...ptr.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1};
+const mid=()=>{const a=[...ptr.values()];return[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]};
+function up(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);
+ if(e.type==='pointerup'&&!moved&&ptr.size===0&&down&&!(down.closest&&down.closest('a.lk'))){$('lm').hidden=true;const t=down.closest&&down.closest('[data-p],[data-u],[data-gh],[data-up],[data-lm]');
+  if(t&&t.dataset.u){setX(t.dataset.u,!S.u[t.dataset.u].x);render()}
+  else if(t&&t.dataset.up)goU(t.dataset.up);
+  else if(t&&t.dataset.gh)goTo(S.u[t.dataset.gh].ref);
+  else if(t&&t.dataset.lm)menu(t.dataset.lm,t);
+  else if(t)openP(t.dataset.p);else closeSheet()}}
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();zoom(e.deltaY<0?1.1:.9,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('zi').onclick=()=>zoom(1.2,vp.clientWidth/2,vp.clientHeight/2);
+$('zo').onclick=()=>zoom(1/1.2,vp.clientWidth/2,vp.clientHeight/2);
+$('fit').onclick=fit;
+$('rs').onclick=()=>{if(GAS&&!busy)pull()};if(!GAS)$('rs').hidden=true;
+const unitOf=pid=>Object.keys(S.u).find(k=>S.u[k].m.includes(pid));
+const parentOf=uid=>Object.keys(S.u).find(k=>S.u[k].c.includes(uid));
+function openP(pid,isNew){sel=pid;const p=S.p[pid];$('fn').value=p.n||'';$('fb').value=p.b||'';$('fd').value=p.d||'';$('fg').value=p.g||'o';$('ft').value=p.t||'';
+ $('st').textContent=isNew?'New person':'Edit person';const cu=unitOf(pid),pu=parentOf(cu),n=S.u[cu].m.length;$('asp').disabled=n>=6;$('asp').textContent=n>1?'Add another spouse':'Add spouse';
+ const show=!!pu&&S.u[pu].m.length>2&&S.u[cu].m[0]===pid;$('fpw').hidden=!show;
+ if(show){$('fp').innerHTML=S.u[pu].m.slice(1).map(x=>`<option value="${x}">${esc(S.p[x].n)||'Unnamed'}</option>`).join('');$('fp').value=anc(S.u[pu],cu)}
+ const cr=view||S.root;$('apr').hidden=!(cu===S.root&&S.u[cu].m[0]===pid);$('apr').textContent='Add parent';$('fh').hidden=!(pu&&cu!==cr);
+ const su=sibU(pid),sp=su&&parentOf(su),isK=!!sp&&isUnder(sp,cr),sb=isK?sib(S.u[sp]):[],ix=sb.indexOf(su),nbr=d=>{const j=ix+d;return j>=0&&j<sb.length&&(S.u[sp].m.length<3||anc(S.u[sp],sb[j])===anc(S.u[sp],su))};
+ $('mvl').hidden=$('mvr').hidden=!isK;if(isK){$('mvl').disabled=!nbr(-1);$('mvr').disabled=!nbr(1)}$('srt').hidden=S.u[cu].c.length<2;setPh(p.ph||'');$('fl').value=lk(p.l).join('\n');$('fo').innerHTML=lk(p.l).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl(u))} ↗</a>`).join('');$('bm').value=(p.bd||'').slice(0,2);$('bdd').value=p.bd?+p.bd.slice(3):'';$('bt').hidden=$('pbt').hidden=$('pur').hidden=!canEdit;$('pm').textContent='';$('pl').value='';['fn','fb','fd','fg','ft','fp','fl','bm','bdd'].forEach(i=>$(i).disabled=!canEdit);if(!canEdit)$('st').textContent='Person';
+ armed=false;$('del').textContent='Delete person';$('dc').hidden=true;$('sheet').classList.add('on');render();
+ const r=$('cv').querySelector('.card.sel');if(r){const v=vp.getBoundingClientRect(),c=r.getBoundingClientRect(),room=v.height*.4;
+  if(c.bottom>v.bottom-room){ty-=c.bottom-(v.bottom-room)+20;apply()}}
+ if(isNew)setTimeout(()=>$('fn').focus(),220)}
+function closeSheet(){$('sheet').classList.remove('on');sel=null;render()}
+$('x').onclick=closeSheet;
+function setPh(v){ph=v;$('pv').innerHTML=v?`<img src="${v}" alt="">`:esc((($('fn').value||'?').trim().charAt(0)||'?').toUpperCase())}
+$('prm').onclick=()=>setPh('');
+function toThumb(src){return new Promise((ok,bad)=>{const im=new Image();if(!/^data:/.test(src))im.crossOrigin='anonymous';
+ im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,120,120);
+  x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);ok(c.toDataURL('image/jpeg',.72))}catch(e){bad(e)}};
+ im.onerror=()=>bad(new Error('load'));im.src=src})}
+$('pg').onclick=async()=>{const u=safeUrl($('pl').value),m=$('pm');if(!u){m.textContent='Paste a link that starts with https://';return}
+ m.textContent='Fetching…';
+ try{let v;
+  if(GAS){try{v=await toThumb(await call({action:'img',url:u,code}))}
+   catch(e1){if(/not an image|too large|Not allowed/i.test(String(e1.message)))throw e1;try{v=await toThumb(u)}catch(e2){throw e1}}}
+  else v=await toThumb(u);
+  setPh(v);$('pl').value='';m.textContent='Photo added. Tap Save changes.'}
+ catch(e){const x=String((e&&e.message)||e);m.textContent=
+  /not an image/i.test(x)?'That link is a web page, not a photo. Open the photo and copy the image address.':
+  /too large/i.test(x)?'That image is too large.':
+  /Not allowed/i.test(x)?'Unlock editing first.':
+  /Unknown action/i.test(x)?'The Apps Script is out of date. Paste the new Code.gs and deploy a new version.':
+  /permission|authoriz/i.test(x)?'The Apps Script needs permission to download images. Run authorizeImages once in the editor, then deploy a new version.':
+  /could not download/i.test(x)?'The website refused the download ('+((x.match(/\((\d+)\)/)||[0,'?'])[1])+'). Save the picture to your phone and use Choose photo instead.':
+  x==='load'?'This browser cannot open that image format. Save it as a JPG or PNG and use Choose photo.':
+  'Could not load that image ('+x.slice(0,90)+').'}};
+$('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),url=URL.createObjectURL(f);
+ im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);setPh(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(url)};
+ im.src=url;e.target.value=''};
+$('apr').onclick=()=>{const pid=sel;$('sv').click();const cu=unitOf(pid);if(cu!==S.root||S.u[cu].m[0]!==pid)return;const id=newP('o'),n=nid('u');
+ S.u[n]={m:[id],c:[cu],x:false,f:''};S.root=n;if(view===cu)view=n;save();render();openP(id,true)};
+const rootOf=u=>{let a=u,p;while((p=parentOf(a)))a=p;return a};
+const isUnder=(u,r)=>{for(let a=u;a;a=parentOf(a))if(a===r)return true;return false};
+const sibU=pid=>{const c=unitOf(pid);return S.u[c].m[0]===pid?c:Object.keys(S.u).find(k=>S.u[k].ref===pid)};
+function prune(){Object.keys(S.u).forEach(id=>{const g=S.u[id];if(!g)return;if(g.ref&&!S.p[g.ref]){const par=parentOf(id);if(par)S.u[par].c=S.u[par].c.filter(c=>c!==id);delete S.u[id]}else if(g.side&&!S.p[g.side])g.side=''})}
+function goU(uc){let a=parentOf(uc);while(a){if(S.u[a].x)setX(a,false);a=parentOf(a)}flash=S.u[uc].ref;render();const r=LO[uc];if(sc<.8)sc=.8;
+ tx=vp.clientWidth/2-(r.l+CW/2)*sc;ty=vp.clientHeight/2-(r.y+CH/2)*sc;apply();setTimeout(()=>{flash=null;render()},3000)}
+function menu(pid,el){const m=$('lm'),r=el.getBoundingClientRect();m.innerHTML=lk(S.p[pid].l).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl(u))} ↗</a>`).join('');m.hidden=false;
+ m.style.left=Math.max(4,Math.min(r.left,innerWidth-190))+'px';m.style.top=Math.max(4,Math.min(r.bottom+4,innerHeight-m.offsetHeight-8))+'px'}
+function goTo(pid){const uc=unitOf(pid);if(view&&!isUnder(uc,view)){stack.push(view);view=null;render();fit()}let a=parentOf(uc);while(a){if(S.u[a].x)setX(a,false);a=parentOf(a)}
+ flash=pid;render();const r=LO[uc],i=disp(S.u[uc]).indexOf(pid);if(sc<.8)sc=.8;
+ tx=vp.clientWidth/2-(r.l+i*(CW+G)+CW/2)*sc;ty=vp.clientHeight/2-(r.y+CH/2)*sc;apply();setTimeout(()=>{flash=null;render()},3000)}
+$('sbtn').onclick=()=>{const b=$('sb');b.hidden=!b.hidden;if(!b.hidden){$('q').value='';$('sr').innerHTML='';$('q').focus()}};
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();if(!q){$('sr').innerHTML='';return}
+ const hits=Object.keys(S.p).filter(id=>unitOf(id)&&!S.u[rootOf(unitOf(id))].side&&((S.p[id].n||'')+' '+(S.p[id].t||'')).toLowerCase().includes(q)).slice(0,8);
+ $('sr').innerHTML=hits.length?hits.map(id=>`<button data-g="${id}"><span>${esc(S.p[id].n)||'Unnamed'}</span><small>${esc([S.p[id].b,S.p[id].d].filter(Boolean).join(' – '))}</small></button>`).join(''):'<p class="nr">No one found</p>'};
+$('sr').onclick=e=>{const b=e.target.closest('[data-g]');if(b){$('sb').hidden=true;goTo(b.dataset.g)}};
+$('ed').onclick=()=>{if(me){code='';try{localStorage.removeItem('ftcode')}catch(e){}pull()}else{$('le').textContent='';$('cd').value='';$('lg').hidden=false;$('cd').focus()}};
+$('lgx').onclick=()=>{$('lg').hidden=true};
+function closeHelp(){$('hp').hidden=true;try{localStorage.setItem('fthelp','1')}catch(e){}}
+$('hb').onclick=()=>{$('hp').hidden=false};$('hx').onclick=closeHelp;$('hp').onclick=e=>{if(e.target===$('hp'))closeHelp()};
+function vbar(){const b=$('vb');b.hidden=view===null;if(view===null)return;const q=S.u[view];$('vt').textContent=q.side?((S.p[q.side]||{}).n||'Spouse')+'’s family':'From '+((S.p[q.m[0]]||{}).n||'here')+' down';$('vup').hidden=!parentOf(view)}
+$('vbk').onclick=()=>{let v=stack.length?stack.pop():null;if(v&&!S.u[v])v=null;view=v;render();fit()};
+$('vup').onclick=()=>{const p=parentOf(view);if(p){view=p===S.root?null:p;render();fit()}};
+$('fh').onclick=()=>{const cu=unitOf(sel);$('sv').click();stack.push(view);view=cu;render();fit()};
+function mv(d){const pid=sel;$('sv').click();const cu=sibU(pid),pu=cu&&parentOf(cu);if(!pu)return;const P=S.u[pu],s=sib(P),j=s.indexOf(cu)+d;
+ if(j<0||j>=s.length||(P.m.length>2&&anc(P,s[j])!==anc(P,cu)))return;
+ const a=P.c.indexOf(cu),b=P.c.indexOf(s[j]);[P.c[a],P.c[b]]=[P.c[b],P.c[a]];save();render();openP(pid)}
+$('mvl').onclick=()=>mv(-1);$('mvr').onclick=()=>mv(1);
+$('srt').onclick=()=>{const pid=sel;$('sv').click();const u=S.u[unitOf(pid)],yr=c=>{const m=(S.p[S.u[c].ref||S.u[c].m[0]].b||'').match(/\d{4}/);return m?+m[0]:null};
+ const known=u.c.map((c,i)=>[c,i,yr(c)]).filter(a=>a[2]!==null),slots=known.map(a=>a[1]);
+ known.slice().sort((a,b)=>a[2]-b[2]||a[1]-b[1]).forEach((a,k)=>{u.c[slots[k]]=a[0]});save();render();openP(pid)};
+$('lgo').onclick=()=>{code=$('cd').value.trim();try{localStorage.setItem('ftcode',code)}catch(e){}$('le').textContent='Checking…';pull()};
+$('sv').onclick=()=>{const p=S.p[sel];p.n=$('fn').value.trim();p.b=$('fb').value.trim();p.d=$('fd').value.trim();p.g=$('fg').value;p.t=$('ft').value.trim();p.ph=ph;p.l=lk($('fl').value).join(' ');{const m=$('bm').value,d=+$('bdd').value;p.bd=m&&d>=1&&d<=[31,29,31,30,31,30,31,31,30,31,30,31][+m-1]?m+'-'+String(d).padStart(2,'0'):''}if(!$('fpw').hidden)S.u[unitOf(sel)].f=$('fp').value;save();closeSheet()};
+function newP(g){const id=nid('p');S.p[id]={n:'',g};return id}
+$('asp').onclick=()=>{const pid=sel,p=S.p[pid];$('sv').click();const u=S.u[unitOf(pid)];if(u.m.length>=6)return;
+ const h=S.p[u.m[0]],id=newP(h.g==='m'?'f':h.g==='f'?'m':'o');u.m.push(id);setX(unitOf(pid),false);save();render();openP(id,true)};
+$('ach').onclick=()=>{const pid=sel;$('sv').click();const u=S.u[unitOf(pid)],uid=nid('u'),id=newP('o');
+ S.u[uid]={m:[id],c:[],x:false,f:u.m.length>2?(pid!==u.m[0]?pid:u.m[1]):''};u.c.push(uid);setX(unitOf(pid),false);save();render();openP(id,true)};
+function rmUnit(uid){const u=S.u[uid];u.c.forEach(rmUnit);u.m.forEach(p=>delete S.p[p]);delete S.u[uid]}
+const cntP=id=>{const u=S.u[id];return u.m.length+u.c.reduce((a,c)=>a+cntP(c),0)};
+let snap=null,utm=null;
+function delDo(mode){const uid=unitOf(sel),u=S.u[uid];snap=JSON.stringify(S);$('ut').hidden=false;clearTimeout(utm);utm=setTimeout(()=>{$('ut').hidden=true;snap=null},15000);
+ if(mode==='only'){S.p[sel]={n:'Unknown',g:S.p[sel].g||'o'}}
+ else if(u.m.length>1){u.m=u.m.filter(p=>p!==sel);delete S.p[sel]}
+ else if(uid===S.root){rmUnit(uid);const id=nid('p'),n=nid('u');S.p[id]={n:'',g:'o'};S.u[n]={m:[id],c:[],x:false};S.root=n}
+ else{const par=parentOf(uid);if(par)S.u[par].c=S.u[par].c.filter(c=>c!==uid);rmUnit(uid)}
+ prune();save();closeSheet()}
+$('del').onclick=function(){const uid=unitOf(sel),u=S.u[uid],nd=u.m.length===1?u.c.reduce((a,c)=>a+cntP(c),0):0;
+ if(nd){$('dm').innerHTML=`<b>${esc(S.p[sel].n)||'This person'}</b> has ${nd} descendant${nd>1?'s':''} below. What should happen to them?`;$('d2').textContent=`Delete ${nd+1} people (them and all descendants)`;$('bt').hidden=true;$('dc').hidden=false;return}
+ if(!armed){armed=true;this.textContent='Tap again to delete';return}
+ delDo('all')};
+$('d1').onclick=()=>delDo('only');$('d2').onclick=()=>delDo('all');$('d3').onclick=()=>{$('dc').hidden=true;$('bt').hidden=!canEdit};
+$('ut').onclick=()=>{if(!snap)return;S=JSON.parse(snap);snap=null;$('ut').hidden=true;save();render()};
+addEventListener('resize',()=>{if(!sel&&S.root)fit()});
+if(GAS){$('hint').textContent='Loading…';pull(true);setInterval(()=>{if(!busy&&!dirty&&!sel&&!document.hidden)pull()},30000)}
+else{try{S=JSON.parse(localStorage.getItem('ft1'))}catch(e){}if(!S||!S.root)S=sample();render();fit()}
+try{if(!localStorage.getItem('fthelp'))$('hp').hidden=false}catch(e){}
+</script></body></html>
