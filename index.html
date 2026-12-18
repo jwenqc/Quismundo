@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Q Family Tree</title>
+<title>Quismundo Family Tree</title>
 <meta name="theme-color" content="#1f6f78"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Family Tree">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>
@@ -18,10 +18,10 @@ h1{font:600 20px Georgia,"Times New Roman",serif;margin:0;flex:1}
 #vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(var(--line) 0.6px,transparent 0.7px) 0 0/22px 22px}
 #cv{position:absolute;left:0;top:0;transform-origin:0 0}
 #cv svg{position:absolute;left:0;top:0;pointer-events:none}
-.card{position:absolute;width:160px;height:76px;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:7px;background:var(--o);border:2px solid transparent;overflow:hidden;user-select:none}
+.card{position:absolute;width:180px;height:96px;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:7px;background:var(--o);border:2px solid transparent;overflow:hidden;user-select:none}
 .card.m{background:var(--m)}.card.f{background:var(--f)}
 .card.sel{border-color:var(--acc)}
-.card b{display:block;font:600 13px/1.2 Georgia,"Times New Roman",serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.card b{display:block;font:600 13px/1.2 Georgia,"Times New Roman",serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 .card i{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tg{position:absolute;width:26px;height:26px;border-radius:13px;border:2px solid var(--line);background:var(--sh);color:var(--ink);font:600 12px/22px system-ui;text-align:center;padding:0}
 #hint{position:absolute;left:12px;bottom:12px;font-size:12px;color:var(--mut);pointer-events:none;max-width:calc(100% - 70px)}
@@ -44,7 +44,7 @@ textarea{resize:none;height:54px}
 #sr small{color:var(--mut)}.nr{margin:0;padding:11px 12px;color:var(--mut)}
 #zc{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:3}
 #zc .ib{min-width:42px;height:42px;padding:0}
-.av{flex:none;width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;overflow:hidden;font:600 15px Georgia,serif;color:var(--mut)}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;overflow:hidden;font:600 22px Georgia,serif;color:var(--mut)}
 .av img{width:100%;height:100%;object-fit:cover}.av.big{width:56px;height:56px;font-size:22px}
 .tx{min-width:0;flex:1}
 .card.hit{outline:3px solid var(--acc);outline-offset:2px}
@@ -54,7 +54,7 @@ textarea{resize:none;height:54px}
 #lg[hidden]{display:none}
 #lg>div{background:var(--card);padding:16px;border-radius:14px;width:min(320px,90%)}
 #lg h2{margin:0 0 6px;font:600 18px Georgia,serif}#lg p{margin:0 0 10px;color:var(--mut)}#le{color:#c0392b;min-height:1.2em}
-.lk{position:absolute;left:30px;bottom:4px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--acc);color:var(--on);font:700 10px/20px system-ui,sans-serif;text-align:center;text-decoration:none}
+.lk{position:absolute;left:48px;bottom:14px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--acc);color:var(--on);font:700 10px/20px system-ui,sans-serif;text-align:center;text-decoration:none}
 .lk::before{content:'';position:absolute;inset:-4px}
 #fo{display:inline-block;margin-top:6px;color:var(--acc);font-weight:600}#fo[hidden]{display:none}
 .card.gh{background:transparent;border:2px dashed var(--line)}
@@ -81,9 +81,24 @@ button.lk{border:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--mp:#2a3d4b;--fp:#472f39;--op:#34342e}}
 :root[data-theme="dark"]{--mp:#2a3d4b;--fp:#472f39;--op:#34342e}
 .card.sp.m{background:var(--mp)}.card.sp.f{background:var(--fp)}.card.sp.o{background:var(--op)}
+.card.m{border-color:#7fa6c4}
+.card.f{border-color:#d28ea3}
+.card.o{border-color:#a9a38e}
+.card.sel{border-color:var(--acc)}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .card.m{border-color:#5b8fb0}
+ :root:not([data-theme="light"]) .card.f{border-color:#b86a84}
+ :root:not([data-theme="light"]) .card.o{border-color:#7d7a68}
+ :root:not([data-theme="light"]) .card.sel{border-color:var(--acc)}
+}
+#ap{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:30}#ap[hidden]{display:none}
+#ap>div{background:var(--card);border-radius:14px;width:min(560px,94%);max-height:88%;overflow:auto;padding:14px 16px}
+#ap h3{margin:14px 0 6px;font-size:15px}.it{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:8px;align-items:center}
+.it>div{flex:1;min-width:0;font-size:13px}.it small{color:var(--mut);display:block}
+.it button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 10px;font-weight:600}
 </style></head>
 <body>
-<header><h1>Quismundo Family</h1><button class="ib" id="sbtn">Find</button><button class="ib" id="ed" hidden>Unlock</button><button class="ib" id="hb" aria-label="Help">?</button></header>
+<header><h1>Quismundo Family Tree</h1><button class="ib" id="sbtn">Find</button><button class="ib" id="ed" hidden>Unlock</button><button class="ib" id="ad" hidden>Admin</button><button class="ib" id="hb" aria-label="Help">?</button></header>
 <div id="sb" hidden><input id="q" placeholder="Search by name or notes" autocomplete="off"><div id="sr"></div></div>
 <div id="vb" hidden><button id="vbk">← Back</button><span id="vt"></span><button id="vup">↑ Parents</button></div>
 <div id="vp"><div id="cv"></div><div id="zc"><button class="ib" id="zi" aria-label="Zoom in">+</button><button class="ib" id="zo" aria-label="Zoom out">−</button><button class="ib" id="fit">Fit</button><button class="ib" id="rs" aria-label="Refresh from sheet">↻</button></div><div id="hint">Drag to move · pinch to zoom · tap a card to edit</div></div>
@@ -100,6 +115,8 @@ button.lk{border:0}
 <div class="btns" id="bt"><button class="pri" id="sv">Save changes</button><button id="asp">Add spouse</button><button id="ach">Add child</button><button id="apr">Add parent</button><button id="fh" style="flex-basis:100%" hidden>Show only from here down</button><button id="mvl">← Older</button><button id="mvr">Younger →</button><button id="srt" style="flex-basis:100%">Sort children by birth year</button><button class="dng" id="del">Delete person</button></div>
 <div id="dc" hidden><p id="dm"></p><div class="btns"><button id="d1" style="flex-basis:100%">Keep descendants, delete only this person</button><button class="dng" id="d2" style="flex-basis:100%">Delete all</button><button id="d3" style="flex-basis:100%">Cancel</button></div><p class="hn">“Keep descendants” turns this card into an “Unknown” placeholder, so the family below stays connected.</p></div>
 </div>
+<div id="ap" hidden><div><div class="hh"><h2>Admin</h2><button class="ib" id="ax" aria-label="Close">✕</button></div><div id="am" class="hn"></div>
+<h3>Access requests</h3><div id="ar"></div><h3>Recent changes</h3><div id="ah"></div></div></div>
 <div id="hp" hidden><div>
 <div class="hh"><h2>How to use the family tree</h2><button class="ib" id="hx" aria-label="Close help">✕</button></div>
 <details open><summary>Getting around</summary><ul>
@@ -123,7 +140,7 @@ button.lk{border:0}
 <li><b>Born (year)</b> and <b>Birthday (day and month)</b> are separate. Leave anything unknown empty.</li>
 <li><b>Social media links:</b> put one link per line.</li>
 <li><b>Photo:</b> tap <b>Choose photo</b>, or paste an image link and tap <b>Use link</b>. For a Facebook picture, press and hold it and copy the <i>image</i> link. Then tap <b>Save changes</b>.</li>
-<li>If the bottom says <b>view only</b>, tap <b>Unlock</b> at the top and enter the edit code you were given.</li>
+<li>If the bottom says <b>view only</b>, tap <b>Unlock</b> at the top. Enter your name and code. New here? Choose a name and a code of 6 or more characters and tap <b>Request access</b>. You can edit once the admin approves you.</li>
 </ul></details>
 <details><summary>Add people</summary><ul>
 <li><b>Add spouse:</b> open a person and tap it. Tap <b>Add another spouse</b> for more than one marriage.</li>
@@ -148,20 +165,22 @@ button.lk{border:0}
 <details><summary>For the family admin (in the Google Sheet)</summary><ul>
 <li><b>Family Tree → Quick Add:</b> type many people into a table, then choose <b>Import Quick Add rows</b>.</li>
 <li><b>Family Tree → Build Tree tab:</b> draws the whole family as a chart you can print. Run it again after changes.</li>
-<li><b>Editors tab:</b> add one row per approved person with a name and a code, and delete the row to remove them. With no rows, anyone with the link can edit.</li>
+<li><b>Add me as admin</b> (in the same menu) turns editing protection on. After that, people ask for access in the app and you approve them under the <b>Admin</b> button. There you can also see recent changes and <b>Undo</b> one.</li><li><b>Back up now / Turn on daily backup</b> keep copies of the whole sheet in your Drive. <b>Restore from a backup</b> brings one back.</li>
 </ul></details>
 </div></div>
 <button id="ut" hidden>Undo delete</button>
 <div id="lm" hidden></div>
-<div id="lg" hidden><div><h2>Unlock editing</h2><p>Enter the edit code you were given.</p><input id="cd" type="password" autocomplete="off"><p id="le"></p><div class="btns"><button class="pri" id="lgo">Unlock</button><button id="lgx">Cancel</button></div></div></div>
+<div id="lg" hidden><div><h2>Edit access</h2><p>Enter your name and code to edit. First time? Choose a name and a code (6 or more characters) and tap <b>Request access</b>. You can edit once the family admin approves you.</p>
+<input id="cn" placeholder="Your name" autocomplete="username"><input id="cd" type="password" placeholder="Your code" autocomplete="current-password" style="margin-top:8px"><p id="le"></p>
+<div class="btns"><button class="pri" id="lgo">Unlock</button><button id="lgr">Request access</button><button id="lgx">Cancel</button></div></div></div>
 <script>
-const CW=160,CH=76,G=10,HG=14,VG=54,PAD=40,ROOTGAP=80;
+const CW=180,CH=96,G=10,HG=14,VG=64,PAD=40,ROOTGAP=80;
 const $=id=>document.getElementById(id);
 const API='https://script.google.com/macros/s/AKfycbxDknGCKCLHcE01_DAMEcFqtqMdAW5JWGJCJSXGrOmdE_25RcO2oqYnS6ct47FuAg/exec'; // <- paste your Apps Script web app URL here (it ends in /exec)
 const GAS=!/^PASTE/.test(API);
 const call=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
 const gs={run:{withSuccessHandler:ok=>({withFailureHandler:bad=>{const r=b=>call(b).then(ok,bad);return{applyChanges:(ch,c)=>r({action:'apply',changes:ch,code:c}),getData:c=>r({action:'data',code:c})}}})}};
-let S={k:0,root:null,p:{},u:{}},base={people:[],units:[]},col={},busy=false,dirty=false,tmr=null,seq=0,locked=false,me='',canEdit=true,code='',ph='',flash=null,LO={};
+let S={k:0,root:null,p:{},u:{}},base={people:[],units:[]},col={},busy=false,dirty=false,tmr=null,seq=0,locked=false,me='',admin=false,canEdit=true,code='',ph='',flash=null,LO={};
 try{col=JSON.parse(localStorage.getItem('ftcol'))||{}}catch(e){}
 try{code=localStorage.getItem('ftcode')||''}catch(e){}
 const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -194,9 +213,10 @@ function push(){if(busy){tmr=setTimeout(push,400);return}
  const snap=flat();busy=true;
  gs.run.withSuccessHandler(d=>{busy=false;base=snap;if(s===seq){dirty=false;const k=sel;load(d);if(k&&!S.p[k]){$('sheet').classList.remove('on');sel=null}render();stat('Saved to Google Sheet')}})
  .withFailureHandler(e=>{busy=false;if(/Not allowed/.test((e&&e.message)||e)){me='';ui();stat('Your edit code was not accepted');pull();return}stat('Offline, retrying');tmr=setTimeout(push,4000)}).applyChanges(ch,code)}
-function ui(){canEdit=!locked||!!me;$('ed').hidden=!locked;$('ed').textContent=me?'Sign out':'Unlock'}
-function pull(first){gs.run.withSuccessHandler(d=>{locked=!!d.locked;me=d.me||'';ui();const nb=load(d);render();if(first)fit();stat('Synced with Google Sheet');
-  if(!$('lg').hidden){if(me)$('lg').hidden=true;else $('le').textContent='That code was not recognised.'}
+function ui(){canEdit=!locked||!!me;$('ed').hidden=!locked;$('ed').textContent=me?'Sign out':'Unlock';$('ad').hidden=!(admin&&me)}
+function pull(first){gs.run.withSuccessHandler(d=>{locked=!!d.locked;me=d.me||'';admin=!!d.admin;ui();const nb=load(d);render();if(first)fit();stat('Synced with Google Sheet');
+  if(!$('lg').hidden){if(me)$('lg').hidden=true;else $('le').textContent=d.blocked?'Too many wrong tries. Wait 10 minutes and try again.':d.pending?'Waiting for the admin to approve you.':'That name and code were not recognised.'}
+  else if(code&&locked&&!me&&!d.pending&&!d.blocked){code='';try{localStorage.removeItem('ftcode')}catch(e){}}
   if(nb)openP(nb,true)}).withFailureHandler(e=>stat('Could not load: '+((e&&e.message)||e))).getData(code)}
 let sel=null,tx=0,ty=0,sc=1,W=0,H=0,MW=0,MH=0,SB={},LC={},view=null,stack=[],armed=false;
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -313,7 +333,7 @@ $('q').oninput=()=>{const q=$('q').value.trim().toLowerCase();if(!q){$('sr').inn
  const hits=Object.keys(S.p).filter(id=>unitOf(id)&&!S.u[rootOf(unitOf(id))].side&&((S.p[id].n||'')+' '+(S.p[id].t||'')).toLowerCase().includes(q)).slice(0,8);
  $('sr').innerHTML=hits.length?hits.map(id=>`<button data-g="${id}"><span>${esc(S.p[id].n)||'Unnamed'}</span><small>${esc([S.p[id].b,S.p[id].d].filter(Boolean).join(' – '))}</small></button>`).join(''):'<p class="nr">No one found</p>'};
 $('sr').onclick=e=>{const b=e.target.closest('[data-g]');if(b){$('sb').hidden=true;goTo(b.dataset.g)}};
-$('ed').onclick=()=>{if(me){code='';try{localStorage.removeItem('ftcode')}catch(e){}pull()}else{$('le').textContent='';$('cd').value='';$('lg').hidden=false;$('cd').focus()}};
+$('ed').onclick=()=>{if(me){code='';try{localStorage.removeItem('ftcode')}catch(e){}pull()}else{$('le').textContent='';$('cd').value='';$('lg').hidden=false;$('cn').focus()}};
 $('lgx').onclick=()=>{$('lg').hidden=true};
 function closeHelp(){$('hp').hidden=true;try{localStorage.setItem('fthelp','1')}catch(e){}}
 $('hb').onclick=()=>{$('hp').hidden=false};$('hx').onclick=closeHelp;$('hp').onclick=e=>{if(e.target===$('hp'))closeHelp()};
@@ -328,7 +348,19 @@ $('mvl').onclick=()=>mv(-1);$('mvr').onclick=()=>mv(1);
 $('srt').onclick=()=>{const pid=sel;$('sv').click();const u=S.u[unitOf(pid)],yr=c=>{const m=(S.p[S.u[c].ref||S.u[c].m[0]].b||'').match(/\d{4}/);return m?+m[0]:null};
  const known=u.c.map((c,i)=>[c,i,yr(c)]).filter(a=>a[2]!==null),slots=known.map(a=>a[1]);
  known.slice().sort((a,b)=>a[2]-b[2]||a[1]-b[1]).forEach((a,k)=>{u.c[slots[k]]=a[0]});save();render();openP(pid)};
-$('lgo').onclick=()=>{code=$('cd').value.trim();try{localStorage.setItem('ftcode',code)}catch(e){}$('le').textContent='Checking…';pull()};
+$('lgo').onclick=()=>{const n=$('cn').value.trim(),c=$('cd').value;if(!n||!c||n.includes('|')){$('le').textContent='Enter your name and your code.';return}code=n+'|'+c;try{localStorage.setItem('ftcode',code)}catch(e){}$('le').textContent='Checking…';pull()};
+$('lgr').onclick=()=>{const n=$('cn').value.trim(),c=$('cd').value;if(!GAS)return;if(n.length<2||n.includes('|')||c.length<6){$('le').textContent='Choose a name and a code of at least 6 characters.';return}
+ $('le').textContent='Sending…';call({action:'request',name:n,pass:c}).then(()=>{$('le').textContent='Request sent. When the admin approves you, tap Unlock.'},e=>{$('le').textContent=String((e&&e.message)||e)})};
+async function adm(){$('ar').textContent='Loading…';$('ah').textContent='';
+ try{const d=await call({action:'admin',code});
+  $('ar').innerHTML=d.requests.length?d.requests.map(r=>`<div class="it"><div><b>${esc(r.name)}</b><small>asked ${esc(String(r.requested).slice(0,10))}</small></div><button data-a="approve" data-n="${esc(r.name)}">Approve</button><button data-a="reject" data-n="${esc(r.name)}">Reject</button></div>`).join(''):'<p class="hn">No pending requests.</p>';
+  $('ah').innerHTML=d.batches.length?d.batches.map(b=>`<div class="it"><div><b>${esc(b.editor)}</b> · ${esc(String(b.time).replace('T',' ').slice(0,16))}<small>${b.lines.map(esc).join('<br>')}${b.more?'<br>…and '+b.more+' more':''}</small></div>${b.undone?'<small>undone</small>':`<button data-a="undo" data-b="${esc(b.batch)}">Undo</button>`}</div>`).join(''):'<p class="hn">No changes recorded yet.</p>'}
+ catch(e){$('ar').textContent=String((e&&e.message)||e)}}
+$('ad').onclick=()=>{$('am').textContent='';$('ap').hidden=false;adm()};$('ax').onclick=()=>{$('ap').hidden=true};
+$('ap').onclick=async e=>{if(e.target===$('ap')){$('ap').hidden=true;return}const b=e.target.closest('button[data-a]');if(!b)return;b.disabled=true;
+ try{if(b.dataset.a==='undo'){const r=await call({action:'undo',code,batch:b.dataset.b});$('am').textContent=r.conflicts?'Undone, but '+r.conflicts+' field(s) were changed again since and were left as they are.':'Undone.';pull()}
+  else{await call({action:b.dataset.a,code,name:b.dataset.n});$('am').textContent=b.dataset.a==='approve'?'Approved. They can tap Unlock now.':'Request removed.'}}
+ catch(x){$('am').textContent=String((x&&x.message)||x)}adm()};
 $('sv').onclick=()=>{const p=S.p[sel];p.n=$('fn').value.trim();p.b=$('fb').value.trim();p.d=$('fd').value.trim();p.g=$('fg').value;p.t=$('ft').value.trim();p.ph=ph;p.l=lk($('fl').value).join(' ');{const m=$('bm').value,d=+$('bdd').value;p.bd=m&&d>=1&&d<=[31,29,31,30,31,30,31,31,30,31,30,31][+m-1]?m+'-'+String(d).padStart(2,'0'):''}if(!$('fpw').hidden)S.u[unitOf(sel)].f=$('fp').value;save();closeSheet()};
 function newP(g){const id=nid('p');S.p[id]={n:'',g};return id}
 $('asp').onclick=()=>{const pid=sel,p=S.p[pid];$('sv').click();const u=S.u[unitOf(pid)];if(u.m.length>=6)return;
